@@ -1,8 +1,19 @@
-import { Link } from "react-router-dom";
+// src/pages/Index.tsx (Modificado)
+
+import { Link, useNavigate } from "react-router-dom"; // Añadir useNavigate
 import { Button } from "@/components/ui/button";
-import { BookOpen, Settings, Play, CheckCircle, Shuffle, BarChart3 } from "lucide-react";
+import { BookOpen, Settings, Play, CheckCircle, Shuffle, BarChart3, LogOut } from "lucide-react"; // Añadir LogOut
+import { logout } from "./Auth"; // Importar la función logout
 
 const Index = () => {
+  const navigate = useNavigate();
+
+  // Función para manejar el cierre de sesión
+  const handleLogout = () => {
+    logout(); // Llama a la función para borrar el estado de autenticación
+    navigate("/auth", { replace: true }); // Redirige a la página de login
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -14,15 +25,8 @@ const Index = () => {
               <div className="p-2 rounded-xl gradient-primary">
                 <BookOpen className="h-6 w-6 text-primary-foreground" />
               </div>
-              {/*<span className="text-xl font-bold text-foreground">Sim</span>*/}
             </div>
-            <Link to="/admin">
-              {/* <Button variant="ghost" size="sm">
-                <Settings className="h-4 w-4 mr-2" />
-                Administración
-              </Button>*/}
-            </Link>
-          </nav>
+                      </nav>
         </div>
 
         <div className="container mx-auto px-4 py-20 md:py-32 relative">
